@@ -3,21 +3,47 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private float _value;
+    [SerializeField] private float _maxValue;
+
+    private float _minValue = 0;
 
     public event Action HealthChanged;
 
-    public float Value => _value;
+    public float MaxValue => _maxValue;
 
-    public void TakeDamage(int damage)
+    public float MinValue => _minValue;
+
+    public float CurrentValue { get; private set; }
+
+    private void Awake()
     {
-        _value -= damage;
-        HealthChanged?.Invoke();
+        CurrentValue = _maxValue;
     }
 
-    public void TakeHeal(int heal)
+    public void TakeDamage(float damage)
     {
-        _value += heal;
-        HealthChanged?.Invoke();
+        if (damage >= 0)
+        {
+            CurrentValue -= damage;
+            LimitValue();
+            HealthChanged?.Invoke();
+        }
+
+    }
+
+    public void TakeHeal(float heal)
+    {
+        if (heal >= 0)
+        {
+            CurrentValue += heal;
+            LimitValue();
+            HealthChanged?.Invoke();
+        }
+
+    }
+
+    private void LimitValue()
+    {
+        CurrentValue = Mathf.Clamp(CurrentValue, _minValue, _maxValue);
     }
 }
