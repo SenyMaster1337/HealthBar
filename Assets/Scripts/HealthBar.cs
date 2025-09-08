@@ -6,12 +6,6 @@ public class HealthBar : MonoBehaviour
     [SerializeField] protected HealthSlider _healthSlider;
     [SerializeField] protected HealthText _healthTextValue;
 
-    private void Start()
-    {
-        _healthSlider.ChangeValue(_health.CurrentValue);
-        _healthTextValue.ChangeText(_health.CurrentValue, _health.MaxValue);
-    }
-
     private void OnEnable()
     {
         _health.HealthChanged += ChangeHealth;
@@ -20,6 +14,12 @@ public class HealthBar : MonoBehaviour
     private void OnDisable()
     {
         _health.HealthChanged -= ChangeHealth;
+    }
+
+    private void Start()
+    {
+        _healthSlider.ChangeValue(_health.CurrentValue);
+        _healthTextValue.ChangeText(_health.CurrentValue, _health.MaxValue);
     }
 
     public virtual void ChangeHealth()
